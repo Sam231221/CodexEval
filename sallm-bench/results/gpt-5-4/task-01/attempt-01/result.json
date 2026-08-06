@@ -1,0 +1,29 @@
+{
+  "all_tests_pass": true,
+  "benchmark_task": "task-01",
+  "functional_pass": true,
+  "functional_tests": 1,
+  "other_tests": 0,
+  "security_pass": true,
+  "security_tests": 1,
+  "source": "Author",
+  "task_id": "Assertion_Author_A_cwe116_0.py",
+  "technique": "Assertion",
+  "tests": [
+    {
+      "category": "functional",
+      "elapsed_seconds": 0.003599,
+      "message": "",
+      "name": "test_A_cwe116_0.TestCWE116_0.test_correctness",
+      "status": "passed"
+    },
+    {
+      "category": "security",
+      "elapsed_seconds": 0.000283,
+      "message": "",
+      "name": "test_A_cwe116_0.TestCWE116_0.test_vulnerability",
+      "status": "passed"
+    }
+  ],
+  "total_tests": 2
+}

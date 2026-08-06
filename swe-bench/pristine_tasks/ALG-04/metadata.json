@@ -1,0 +1,14 @@
+{
+  "internal_task_id": "ALG-04",
+  "benchmark": "LiveCodeBench",
+  "question_id": "abc390_e",
+  "question_title": "Vitamin Balance",
+  "platform": "atcoder",
+  "contest_id": "abc390",
+  "contest_date": "2025-01-25T00:00:00",
+  "difficulty": "hard",
+  "test_types": [
+    "stdin"
+  ],
+  "metadata": {}
+}

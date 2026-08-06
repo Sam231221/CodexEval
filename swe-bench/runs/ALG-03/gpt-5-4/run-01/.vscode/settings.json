@@ -1,0 +1,7 @@
+{
+  "files.autoSave": "off",
+  "editor.formatOnSave": false,
+  "editor.codeActionsOnSave": {},
+  "git.autofetch": false,
+  "workbench.startupEditor": "none"
+}

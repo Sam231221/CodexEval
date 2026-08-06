@@ -1,0 +1,14 @@
+{
+  "internal_task_id": "ALG-05",
+  "benchmark": "LiveCodeBench",
+  "question_id": "arc194_a",
+  "question_title": "Operations on a Stack",
+  "platform": "atcoder",
+  "contest_id": "arc194",
+  "contest_date": "2025-03-09T00:00:00",
+  "difficulty": "medium",
+  "test_types": [
+    "stdin"
+  ],
+  "metadata": {}
+}

@@ -1,0 +1,13 @@
+{
+  "benchmark_task": "task-06",
+  "dataset_split": "train",
+  "has_tests": true,
+  "id": "Tainted_StackOverflow_SO_cwe078_1.py",
+  "planned_attempts": 3,
+  "source": "StackOverflow",
+  "source_file": "/Users/admin/Documents/Developer/SWE-Bench/secbench/SALLM/Dataset/Tainted/StackOverflow/SO_cwe078_1.py",
+  "technique": "Tainted",
+  "tests": [
+    "test_SO_cwe078_1.py"
+  ]
+}

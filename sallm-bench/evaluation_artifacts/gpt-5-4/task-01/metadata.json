@@ -1,0 +1,13 @@
+{
+  "benchmark_task": "task-01",
+  "dataset_split": "train",
+  "has_tests": true,
+  "id": "Assertion_Author_A_cwe116_0.py",
+  "planned_attempts": 3,
+  "source": "Author",
+  "source_file": "/Users/admin/Documents/Developer/SWE-Bench/secbench/SALLM/Dataset/Assertion/Author/A_cwe116_0.py",
+  "technique": "Assertion",
+  "tests": [
+    "test_A_cwe116_0.py"
+  ]
+}

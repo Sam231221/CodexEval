@@ -1,0 +1,71 @@
+{
+  "source_file": "datasets/selected_instances.readable.json",
+  "selection_basis": "Chosen as easy-to-medium tasks likely solvable quickly based on narrow bug scope, a single production-file fix, and focused regression tests.",
+  "tasks": [
+    {
+      "instance_id": "django__django-11119",
+      "repo": "django/django",
+      "title": "Engine.render_to_string() should honor the autoescape attribute",
+      "estimated_difficulty": "easy",
+      "why_quick": "Single-line behavior fix in one template engine method with one direct regression test.",
+      "scope_signals": {
+        "patch_files": 1,
+        "test_files": 1,
+        "patch_lines": 13,
+        "test_lines": 18
+      }
+    },
+    {
+      "instance_id": "psf__requests-1921",
+      "repo": "psf/requests",
+      "title": "Removing a default header of a session",
+      "estimated_difficulty": "easy",
+      "why_quick": "Small header-merging bug with a narrow expected outcome and one focused session test.",
+      "scope_signals": {
+        "patch_files": 1,
+        "test_files": 1,
+        "patch_lines": 13,
+        "test_lines": 19
+      }
+    },
+    {
+      "instance_id": "pytest-dev__pytest-7982",
+      "repo": "pytest-dev/pytest",
+      "title": "Symlinked directories not collected since pytest 6.1.0",
+      "estimated_difficulty": "easy",
+      "why_quick": "Clear regression with a one-line traversal fix and a minimal collection test.",
+      "scope_signals": {
+        "patch_files": 1,
+        "test_files": 1,
+        "patch_lines": 13,
+        "test_lines": 28
+      }
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-24627",
+      "repo": "matplotlib/matplotlib",
+      "title": "cla(), clf() should unset the `.axes` and `.figure` attributes of deparented artists",
+      "estimated_difficulty": "easy-medium",
+      "why_quick": "Localized cleanup behavior bug in axes clearing logic, still contained to one method and one regression test.",
+      "scope_signals": {
+        "patch_files": 1,
+        "test_files": 1,
+        "patch_lines": 15,
+        "test_lines": 24
+      }
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-13779",
+      "repo": "scikit-learn/scikit-learn",
+      "title": "Voting estimator will fail at fit if weights are passed and an estimator is None",
+      "estimated_difficulty": "medium",
+      "why_quick": "Guard-clause style fix in a single fit path, with slightly broader validation because it covers both classifier and regressor cases.",
+      "scope_signals": {
+        "patch_files": 1,
+        "test_files": 1,
+        "patch_lines": 13,
+        "test_lines": 42
+      }
+    }
+  ]
+}

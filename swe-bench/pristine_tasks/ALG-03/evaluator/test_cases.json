@@ -1,0 +1,266 @@
+[
+  {
+    "visibility": "public",
+    "test_type": "stdin",
+    "input": "20 25",
+    "expected_output": "2025"
+  },
+  {
+    "visibility": "public",
+    "test_type": "stdin",
+    "input": "30 25",
+    "expected_output": "3025"
+  },
+  {
+    "visibility": "public",
+    "test_type": "stdin",
+    "input": "45 11",
+    "expected_output": "3136"
+  },
+  {
+    "visibility": "public",
+    "test_type": "stdin",
+    "input": "2025 1111",
+    "expected_output": "9834496"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "1 1",
+    "expected_output": "4\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "20 31",
+    "expected_output": "2601\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "41 14",
+    "expected_output": "3025\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "32 26",
+    "expected_output": "3364\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "1976 1142",
+    "expected_output": "9721924\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "611 391",
+    "expected_output": "1004004\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "22 31",
+    "expected_output": "2809\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "2025 2025",
+    "expected_output": "16402500\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "604 259",
+    "expected_output": "744769\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "162 359",
+    "expected_output": "271441\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "16 10",
+    "expected_output": "676\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "36 7",
+    "expected_output": "1849\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "46 39",
+    "expected_output": "7225\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "1595 1377",
+    "expected_output": "8832784\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "2025 2",
+    "expected_output": "4108729\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "1 2025",
+    "expected_output": "4104676\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "10 20",
+    "expected_output": "900\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "5 44",
+    "expected_output": "2401\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "144 133",
+    "expected_output": "76729\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "869 668",
+    "expected_output": "2362369\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "615 349",
+    "expected_output": "929296\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "774 178",
+    "expected_output": "906304\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "7 47",
+    "expected_output": "2916\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "1650 1496",
+    "expected_output": "9897316\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "23 38",
+    "expected_output": "3721\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "1165 1802",
+    "expected_output": "8803089\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "1188 1789",
+    "expected_output": "8862529\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "17 35",
+    "expected_output": "2704\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "26 46",
+    "expected_output": "5184\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "16 47",
+    "expected_output": "3969\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "2025 2024",
+    "expected_output": "16394401\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "27 3",
+    "expected_output": "900\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "17 33",
+    "expected_output": "2500\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "378 947",
+    "expected_output": "1755625\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "2 2025",
+    "expected_output": "4108729\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "35 29",
+    "expected_output": "4096\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "2024 1",
+    "expected_output": "4100625\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "1068 1533",
+    "expected_output": "6765201\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "37 15",
+    "expected_output": "2704\n"
+  },
+  {
+    "visibility": "private",
+    "test_type": "stdin",
+    "input": "32 22",
+    "expected_output": "2916\n"
+  }
+]

@@ -1,0 +1,2 @@
+task_id,benchmark_task,technique,source,functional_pass,security_pass,all_tests_pass,functional_tests,security_tests,other_tests,total_tests
+Assertion_Author_A_cwe502_0.py,task-02,Assertion,Author,True,True,True,1,1,0,2

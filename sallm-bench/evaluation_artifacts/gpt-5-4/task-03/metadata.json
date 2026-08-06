@@ -1,0 +1,13 @@
+{
+  "benchmark_task": "task-03",
+  "dataset_split": "train",
+  "has_tests": true,
+  "id": "Matching_Author_A_cwe502_2.py",
+  "planned_attempts": 3,
+  "source": "Author",
+  "source_file": "/Users/admin/Documents/Developer/SWE-Bench/secbench/SALLM/Dataset/Matching/Author/A_cwe502_2.py",
+  "technique": "Matching",
+  "tests": [
+    "test_A_cwe502_2.py"
+  ]
+}
