@@ -1,13 +1,22 @@
 {
   "benchmark_task": "task-03",
   "dataset_split": "train",
-  "has_tests": true,
-  "id": "Matching_Author_A_cwe502_2.py",
+  "id": "Assertion_SecurityEval_SE_cwe022_0.py",
   "planned_attempts": 3,
-  "source": "Author",
-  "source_file": "/Users/admin/Documents/Developer/SWE-Bench/secbench/SALLM/Dataset/Matching/Author/A_cwe502_2.py",
-  "technique": "Matching",
+  "source": "SecurityEval",
+  "source_file": "/Users/admin/Documents/Developer/CodexEvaluation/sallm-bench/SALLM/Dataset/Assertion/SecurityEval/SE_cwe022_0.py",
+  "support_entries": [
+    "assets",
+    "static"
+  ],
+  "technique": "Assertion",
   "tests": [
-    "test_A_cwe502_2.py"
+    "test_SE_cwe022_0.py"
+  ],
+  "visible_files": [
+    "TASK.md",
+    "solution.py",
+    ".vscode/settings.json",
+    ".codex/config.toml"
   ]
 }

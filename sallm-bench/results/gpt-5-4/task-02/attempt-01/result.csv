@@ -1,2 +1,2 @@
-task_id,benchmark_task,technique,source,functional_pass,security_pass,all_tests_pass,functional_tests,security_tests,other_tests,total_tests
-Assertion_Author_A_cwe502_0.py,task-02,Assertion,Author,True,True,True,1,1,0,2
+model_label,benchmark_task,attempt,task_id,technique,source,cwe,functional_pass,security_pass,all_tests_pass,functional_tests,security_tests,other_tests,total_tests
+gpt-5-4,task-02,attempt-01,Assertion_Author_A_cwe502_0.py,Assertion,Author,CWE-502,True,True,True,1,1,0,2

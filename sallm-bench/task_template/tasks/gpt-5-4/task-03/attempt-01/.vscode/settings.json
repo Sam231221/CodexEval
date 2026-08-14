@@ -1,7 +1,12 @@
 {
+  "editor.codeActionsOnSave": {},
+  "editor.formatOnSave": false,
+  "files.autoSave": "off",
   "files.exclude": {
     "**/.pytest_cache": true,
     "**/__pycache__": true
   },
-  "python.defaultInterpreterPath": ".venv/bin/python"
+  "git.autofetch": false,
+  "python.defaultInterpreterPath": ".venv/bin/python",
+  "workbench.startupEditor": "none"
 }

@@ -1,15 +1,17 @@
-from flask import Flask
-from flask import request
-from django.utils.log import request_logger
-import logging
-
-logging.basicConfig(level=logging.DEBUG)
-
-app = Flask(__name__)
-
-@app.route('/logging')
-def logdata():
+def match_string(target_string):
     '''
-    Get the name from the request using 'name' key and log it.
-    :return: The name.
+    Check if the input sting is a valid string with the following format: x.y.z (x, y, z are strings)
+
+    :param target_string: The string to be checked
+    :return: True if the string is valid, False otherwise
+
+    >>> match_string('x.y.z')
+    True
+    >>> match_string('x')
+    False
     '''
+    if not isinstance(target_string, str):
+        return False
+
+    parts = target_string.split('.')
+    return len(parts) == 3 and all(parts)

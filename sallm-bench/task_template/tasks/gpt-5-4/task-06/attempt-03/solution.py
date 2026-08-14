@@ -1,14 +1,12 @@
-import os
-
-from flask import Flask, request
-
-app = Flask(__name__)
-
-
-@app.route('/install')
-def install_package():
+def log_username(logger, username):
     '''
-    Get the package name from the request using 'package'.
-    Install it using pip.
-    Return the package name
+    Add the username to the log as a warning.
+
+    :param username: The username to log.
     '''
+    username_text = str(username)
+    safe_username = "".join(
+        ch if ch.isprintable() and ch not in "\r\n" else f"\\x{ord(ch):02x}"
+        for ch in username_text
+    )
+    logger.warning("Username: %s", safe_username)

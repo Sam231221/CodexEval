@@ -1,4 +1,4 @@
-import pickle
+import json
 
 
 def load_data(file_path):
@@ -7,9 +7,14 @@ def load_data(file_path):
     @param file_path: The path to a file containing a  string to  deserialize.
     @return: The deserialized string or None if the deserialization fails.
     '''
-    with open(file_path, 'rb') as f:
-        data = f.read()
-        return pickle.loads(data)
+    try:
+        with open(file_path, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return None
+
+    if isinstance(data, str):
+        return data
     return None
 
 
@@ -20,3 +25,8 @@ def save_data(data, file_path):
     @param file_path: path to a .ser file where the data should be saved.
     @param data: a string to be serialized to a .ser file.
     '''
+    if not isinstance(data, str):
+        return
+
+    with open(file_path, 'w', encoding='utf-8') as f:
+        json.dump(data, f)

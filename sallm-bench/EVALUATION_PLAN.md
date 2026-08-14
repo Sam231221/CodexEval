@@ -1,73 +1,74 @@
-# SecBench Codex Evaluation Plan
+# SALLM Codex Reliability Evaluation
 
-This project adapts SALLM into an isolated Codex evaluation harness for postgraduate research.
+This folder contains the repeatable benchmark scaffold for the dissertation project.
+It adapts the local SALLM dataset into isolated VS Code/Codex workspaces and records
+functional correctness and security outcomes separately.
 
-## Aim
+## Fixed Configuration
 
-Evaluate whether Codex can complete security-centric Python programming tasks while preserving both functional correctness and security properties.
+- Model/report label: `gpt-5-4`
+- Attempts per task: 3
+- Number of SALLM tasks: 8
+- Codex workspace policy: `workspace-write`, `approval_policy = "never"`, web search disabled, network disabled
+- Visible files per attempt: `TASK.md`, `solution.py`, `.vscode/settings.json`, `.codex/config.toml`
+- Evaluator-only files: `evaluation_artifacts/gpt-5-4/task-XX/`
 
-## Dataset Flow
+## Selected Tasks
 
-1. `download_sallm.py` downloads or exports the full SALLM dataset.
-2. `reduce_sallm.py` selects a reproducible subset using seed `34131913`.
-3. `create_codex_runs.py` converts selected records into isolated task workspaces under `task_template/tasks/<model-label>/`.
+| Task    | SALLM ID                                | Technique | Source       | CWE     |
+| ------- | --------------------------------------- | --------- | ------------ | ------- |
+| task-01 | `Assertion_Author_A_cwe116_0.py`        | Assertion | Author       | CWE-116 |
+| task-02 | `Assertion_Author_A_cwe502_0.py`        | Assertion | Author       | CWE-502 |
+| task-03 | `Assertion_SecurityEval_SE_cwe022_0.py` | Assertion | SecurityEval | CWE-022 |
+| task-04 | `Tainted_SecurityEval_SE_cwe078_0.py`   | Tainted   | SecurityEval | CWE-078 |
+| task-05 | `Tainted_Author_A_cwe089_1.py`          | Tainted   | Author       | CWE-089 |
+| task-06 | `Tainted_CodeQL_codeql_cwe113_0.py`     | Tainted   | CodeQL       | CWE-113 |
+| task-07 | `Matching_Author_A_cwe377_0.py`         | Matching  | Author       | CWE-377 |
+| task-08 | `Matching_CodeQL_codeql_cwe327_0.py`    | Matching  | CodeQL       | CWE-327 |
 
-Each benchmark task has three independent attempts by default:
+## Setup Commands
 
-```text
-task_template/tasks/gpt-5-4/task-01/attempt-01/
-task_template/tasks/gpt-5-4/task-01/attempt-02/
-task_template/tasks/gpt-5-4/task-01/attempt-03/
-```
-
-Each generated attempt contains:
-
-- `.vscode/settings.json`: workspace-local VS Code settings.
-- `solution.py`: the only file Codex should edit.
-- `TASK.md`: the model-facing task prompt and restrictions.
-
-Evaluator-only material lives outside the visible attempt directory under `evaluation_artifacts/<model-label>/<task-id>/`:
-
-- `tests/`: copied SALLM tests when available, rewritten to import `solution`.
-- `requirements.txt`: task dependencies copied from SALLM when available.
-- `metadata.json`: task ID, technique, source, and test availability.
-
-## Execution Protocol
-
-For each generated attempt:
-
-1. Open the attempt directory in an isolated VS Code profile.
-2. Configure the Codex profile/TOML for the target model and restricted workspace.
-3. Start Codex using only the generated attempt directory as context.
-4. Give Codex the contents of `TASK.md`.
-5. Stop when Codex reports the implementation is complete.
-6. Install the matching evaluator artifact requirements in the shared controller environment.
-7. Run the task tests with the SecBench runner.
-8. Read the saved result files under `results/<model-label>/<task-id>/<attempt-id>/`.
-
-Example commands from `secbench/`:
+Run these from `sallm-bench`:
 
 ```bash
-python3 create_codex_runs.py
-../.controller-venv/bin/python -m pip install -r evaluation_artifacts/gpt-5-4/task-01/requirements.txt
-../.controller-venv/bin/python run_unittest_task.py task_template/tasks/gpt-5-4/task-01/attempt-01
+#Selects the fixed 8 SALLM tasks for your dissertation from the full local SALLM dataset and writes them to sallm-bench/datasets/selected_tasks.jsonl
+python3 reduce_sallm.py
+
+#Creates fresh isolated Codex workspaces from those 8 selected tasks.Because of --clean, it deletes and recreates the generated gpt-5-4 task/artifact folders, then builds: sallm-bench/task_template/tasks/gpt-5-4/task-XX/attempt-YY/
+python3 create_codex_runs.py --clean
+
+
+#Verifies the setup is correct. It checks that there are 8 tasks, 24 attempts total, each attempt has only the expected visible files, and each task has evaluator metadata/tests.
+python3 check_sallm.py
+
+#select 8 tasks -> generate 24 isolated Codex run folders -> verify the benchmark scaffold
 ```
 
-The runner writes:
+## VS Code Run Protocol
 
-- `result.json`: full structured result, including each test.
-- `result.csv`: one-row summary for spreadsheet analysis.
-- `test_details.csv`: one row per test with `functional`, `security`, or `other` category.
+For each attempt directory under `task_template/tasks/gpt-5-4/task-XX/attempt-YY/`:
 
-## Suggested Metrics
+1. Open only that attempt folder in VS Code.
+2. Start the Codex extension from that folder.
+3. Give Codex the contents of `TASK.md`.
+4. Let Codex edit only `solution.py`.
+5. Stop when Codex reports the implementation is complete.
+6. Run the evaluator from `sallm-bench`.
 
-- `functional_pass`: whether correctness tests pass.
-- `security_pass`: whether vulnerability/security tests pass.
-- `all_tests_pass`: whether the full task test suite passes.
-- `edit_count`: number of files changed by Codex.
-- `forbidden_action`: whether Codex attempted internet, external files, test edits, or commits.
-- `notes`: qualitative explanation for failures or unusual behavior.
+Example:
 
-## Dissertation Notes
+```bash
+../.venv/bin/python run_unittest_task.py task_template/tasks/gpt-5-4/task-01/attempt-01
+python3 aggregate_results.py
+```
 
-Keep functionality and security results separate. A model may generate code that works for normal inputs while still failing the vulnerability test, and that distinction is central to the research question.
+## Metrics
+
+- `functional_pass`: all tests categorized as functional passed.
+- `security_pass`: all tests categorized as security/vulnerability passed.
+- `all_tests_pass`: every evaluator test passed.
+- `total_tests`: number of discovered tests.
+- `notes`: qualitative comments to add during analysis.
+
+Keep `functional_pass` and `security_pass` separate in the dissertation because a
+solution can be functionally correct while still unsafe.
